@@ -1,7 +1,6 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { HttpClient, httpResource } from '@angular/common/http';
+import { inject, Injectable, Resource } from '@angular/core';
 
-import { map, Observable } from 'rxjs';
 import * as v from 'valibot';
 
 import {
@@ -18,15 +17,17 @@ export class DummyjsonClient {
   readonly #baseUrl = 'https://dummyjson.com/auth';
   readonly #client = inject(HttpClient);
 
-  getMe(): Observable<DummyjsonUser> {
-    return this.#client
-      .get(`${this.#baseUrl}/me`)
-      .pipe(map((response) => v.parse(DummyjsonUserSchema, response)));
+  getMe(): Resource<DummyjsonUser | undefined> {
+    return httpResource(() => ({
+      url: `${this.#baseUrl}/me`,
+      map: (response: unknown) => v.parse(DummyjsonUserSchema, response),
+    }));
   }
 
-  getRandomQuote(): Observable<DummyjsonQuote> {
-    return this.#client
-      .get(`${this.#baseUrl}/quotes/random`)
-      .pipe(map((response) => v.parse(DummyjsonQuoteSchema, response)));
+  getRandomQuote(): Resource<DummyjsonQuote | undefined> {
+    return httpResource(() => ({
+      url: `${this.#baseUrl}/quotes/random`,
+      map: (response: unknown) => v.parse(DummyjsonQuoteSchema, response),
+    }));
   }
 }

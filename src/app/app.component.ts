@@ -4,7 +4,6 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 
 import { MatButtonModule } from '@angular/material/button';
 
@@ -21,16 +20,12 @@ export class AppComponent {
   readonly #dummyjsonAuthSignInClient = inject(DummyjsonAuthSignInClient);
   readonly #dummyjsonClient = inject(DummyjsonClient);
 
-  protected readonly user = rxResource({
-    loader: () => this.#dummyjsonClient.getMe(),
-  });
+  protected readonly user = this.#dummyjsonClient.getMe();
   protected readonly userError = computed(() =>
     errorToString(this.user.error())
   );
 
-  protected readonly quote = rxResource({
-    loader: () => this.#dummyjsonClient.getRandomQuote(),
-  });
+  protected readonly quote = this.#dummyjsonClient.getRandomQuote();
   protected readonly quoteError = computed(() =>
     errorToString(this.quote.error())
   );
