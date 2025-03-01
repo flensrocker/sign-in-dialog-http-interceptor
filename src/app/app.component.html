@@ -1,57 +1,60 @@
-<h1>HttpInterceptor with Sign-In-Dialog</h1>
+<mat-card>
+  <mat-card-header>
+    <h1 mat-card-title>HttpInterceptor with Sign-In-Dialog</h1>
+  </mat-card-header>
 
-<p>
-  On startup two concurrent request to a protected API are initiated. When the
-  first "401 Unauthorized" error is received, the sign-in dialog pops up. After
-  successfully signed in, both requests are retried and the data returned.
-</p>
-<p>
-  You can also clear the token and trigger the sign-in dialog again with one of
-  the reload buttons.
-</p>
+  <mat-card-content>
+    <p>
+      On startup two concurrent request to a protected API are initiated. When
+      the first "401 Unauthorized" error is received, the sign-in dialog pops
+      up. After successfully signed in, both requests are retried and the data
+      returned.
+    </p>
+    <p>
+      You can also clear the token and trigger the sign-in dialog again with one
+      of the reload buttons.
+    </p>
 
-<h3>Example credentials</h3>
-<p>
-  Username: emilys<br />
-  Password: emilyspass
-</p>
+    <h3>Example credentials</h3>
+    <p>
+      Username: emilys<br />
+      Password: emilyspass
+    </p>
 
-<h3>User</h3>
-@if (user.isLoading()) {
-<p>Loading user...</p>
-} @else if (userError()) {
-<p>Error: {{ userError() }}</p>
-} @else { @let u = user.value(); @if (u) {
-<p>
-  Username: {{ u.username }}<br />
-  Firstname: {{ u.firstName }}<br />
-  Lastname: {{ u.lastName }}<br />
-  E-Mail: {{ u.email }}
-</p>
-} }
-<p>
-  <button type="button" mat-stroked-button (click)="user.reload()">
-    Reload user
-  </button>
-</p>
+    <h3>User</h3>
+    @if (user.isLoading()) {
+    <p>Loading user...</p>
+    } @else if (userError()) {
+    <p>Error: {{ userError() }}</p>
+    } @else { @let u = user.value(); @if (u) {
+    <p>
+      Username: {{ u.username }}<br />
+      Firstname: {{ u.firstName }}<br />
+      Lastname: {{ u.lastName }}<br />
+      E-Mail: {{ u.email }}
+    </p>
+    } }
 
-<h3>Quote</h3>
-@if (quote.isLoading()) {
-<p>Loading quote...</p>
-} @else if (quoteError()) {
-<p>Error: {{ quoteError() }}</p>
-} @else { @let q = quote.value(); @if (q) {
-<p>Quote: {{ q.quote }}</p>
-<p>By: {{ q.author }}</p>
-} }
-<p>
-  <button type="button" mat-stroked-button (click)="quote.reload()">
-    Reload quote
-  </button>
-</p>
+    <h3>Quote</h3>
+    @if (quote.isLoading()) {
+    <p>Loading quote...</p>
+    } @else if (quoteError()) {
+    <p>Error: {{ quoteError() }}</p>
+    } @else { @let q = quote.value(); @if (q) {
+    <p>Quote: {{ q.quote }}</p>
+    <p>By: {{ q.author }}</p>
+    } }
+  </mat-card-content>
 
-<p>
-  <button type="button" mat-stroked-button (click)="clearToken()">
-    Clear token
-  </button>
-</p>
+  <mat-card-actions>
+    <button type="button" mat-stroked-button (click)="user.reload()">
+      Reload user
+    </button>
+    <button type="button" mat-stroked-button (click)="quote.reload()">
+      Reload quote
+    </button>
+    <button type="button" mat-stroked-button (click)="clearToken()">
+      Clear token
+    </button>
+  </mat-card-actions>
+</mat-card>

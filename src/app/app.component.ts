@@ -6,6 +6,7 @@ import {
 } from '@angular/core';
 
 import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 
 import { DummyjsonAuthSignInClient, DummyjsonClient } from './libs/dummyjson';
 import { errorToString } from './libs/utils';
@@ -13,7 +14,7 @@ import { errorToString } from './libs/utils';
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, MatCardModule],
   templateUrl: './app.component.html',
 })
 export class AppComponent {
