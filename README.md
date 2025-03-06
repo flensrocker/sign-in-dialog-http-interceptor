@@ -4,7 +4,7 @@ If an HTTP request errors with a "401 Unauthorized" it can be retried after a su
 
 An `HttpInterceptorFn` can be used to detect such an error.
 It can show a dialog to the user to enter the credentials and then retry the request.
-The calling component/data-client is not affected, it only takes longer to fullful the request.
+The calling component/data-client is not affected, it only takes longer to fulfill the request.
 
 # The Flow
 
